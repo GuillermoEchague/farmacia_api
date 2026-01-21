@@ -47,14 +47,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_011418) do
     t.index ["sale_id"], name: "index_detail_sales_on_sale_id"
   end
 
-  create_table "inventories", force: :cascade do |t|
-    t.integer "cantidad"
-    t.datetime "created_at", null: false
-    t.bigint "product_id", null: false
-    t.datetime "updated_at", null: false
-    t.index ["product_id"], name: "index_inventories_on_product_id"
-  end
-
   create_table "products", force: :cascade do |t|
     t.string "categoria"
     t.string "clasificacion_abc"
@@ -102,7 +94,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_011418) do
   add_foreign_key "detail_sales", "batches"
   add_foreign_key "detail_sales", "products"
   add_foreign_key "detail_sales", "sales"
-  add_foreign_key "inventories", "products"
   add_foreign_key "products", "suppliers"
   add_foreign_key "sales", "users"
 end

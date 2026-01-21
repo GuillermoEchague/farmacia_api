@@ -1,6 +1,7 @@
 module Api
   module V1
     class Api::ProductsController < ApplicationController
+      before_action :authorize_admin, only: [:create, :update, :destroy]
       before_action :set_product, only: [:show, :update, :destroy]
     
       def index
