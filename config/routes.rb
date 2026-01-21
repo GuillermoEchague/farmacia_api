@@ -1,12 +1,28 @@
 Rails.application.routes.draw do
   mount Rswag::Ui::Engine => '/api-docs'
   mount Rswag::Api::Engine => '/api-docs'
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  namespace :api do
+    namespace :v1 do
+      resources :users
+      resources :suppliers
+
+      resources :products do
+        resources :batches, only: [:index]
+      end
+
+      resources :batches
+      resources :inventories, only: [:index, :create]
+
+      resources :sales do
+        post :cancel, on: :member
+      end
+
+      resources :alerts do
+        patch :read, on: :member
+      end
+    end
+  end
 end

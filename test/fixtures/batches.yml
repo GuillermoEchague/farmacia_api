@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  product: one
+  lote: MyString
+  fecha_caducidad: 2026-01-20
+  cantidad: 1
+
+two:
+  product: two
+  lote: MyString
+  fecha_caducidad: 2026-01-20
+  cantidad: 1
