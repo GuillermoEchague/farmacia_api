@@ -1,6 +1,7 @@
 module Api
   module V1
     class Api::BatchesController < ApplicationController
+      before_action :authorize_admin, only: [:create, :update, :destroy]
       before_action :set_batch, only: [:show, :update, :destroy]
     
       def index
